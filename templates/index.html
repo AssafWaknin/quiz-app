@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ config.site_title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>{{ config.site_title }}</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="controls">
+            <div class="filters">
+                <label for="topic-filter">Category:</label>
+                <select id="topic-filter">
+                    <option value="">All Topics</option>
+                </select>
+            </div>
+            
+            <div class="mode-selector">
+                <button id="mode-quiz" class="mode-btn active" data-mode="quiz">Quiz Mode</button>
+                <button id="mode-bookmarks" class="mode-btn" data-mode="bookmarks">Bookmarks</button>
+                <button id="mode-wrong" class="mode-btn" data-mode="wrong">Wrong Answers</button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Progress:</span>
+                <span id="progress">0 / 0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Score:</span>
+                <span id="score">0 / 0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Bookmarks:</span>
+                <span id="bookmark-count">0</span>
+            </div>
+        </div>
+
+        <div id="quiz-container" class="quiz-container">
+            <div class="loading">Loading questions...</div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="prev-btn" class="btn btn-secondary" disabled>Previous</button>
+            <button id="bookmark-btn" class="btn btn-bookmark">🔖 Bookmark</button>
+            <button id="next-btn" class="btn btn-primary">Next</button>
+            <button id="reset-btn" class="btn btn-danger">Reset Quiz</button>
+        </div>
+    </main>
+
+    <div id="explanation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Explanation</h2>
+            <div id="explanation-text"></div>
+            <button id="close-explanation" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
